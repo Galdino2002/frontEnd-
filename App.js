@@ -1,17 +1,23 @@
 import { StatusBar } from 'expo-status-bar';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View,ScrollView } from 'react-native';
+import { Settings,Bell,House,List,CalendarDays,UserRound} from 'lucide-react-native';
+
+import { useState } from 'react';
+
 
 
 
 export default function App() {
+
+  const [telaAtual, setTelaAtual] = useState('Home');
+
+
   return (
     <View style={styles.container}>
       <View style={styles.containerTitle}>
       <Text style={styles.title}>Productivity Hub</Text>
       <Pressable style={styles.button}>
-        <Text style={styles.buttonText}>
-          ⚙️
-        </Text>
+        <Settings size={22} color={'#17221E'}/>
       </Pressable>
       </View>
 
@@ -27,6 +33,89 @@ export default function App() {
        style={styles.imagem}/>
         
       </View>
+      <Text style={styles.subTitle}>
+        Daily Targets
+      </Text>
+      
+      <View style={styles.containerTaskCompleted}>
+
+      
+      <Text style={styles.titleTasks}>Tasks Completed</Text>
+
+      <Text style={styles.titleTasks}>
+        6/10
+      </Text>
+      </View>
+       <View style={styles.progressBar}>
+
+        <View style ={styles.progressFill}>
+        </View>
+      </View>
+
+
+      <Text style={styles.subTitle}>Work Time</Text>
+
+      <View style={styles.containerWorkTime}>
+
+      <View style={styles.containerTimer}><Text style={styles.textContainerTimer}>02</Text></View>  
+      <View style={styles.containerTimer}><Text style={styles.textContainerTimer}>35</Text></View>  
+      <View style={styles.containerTimer}><Text style={styles.textContainerTimer}>12</Text></View>  
+
+      
+      </View>
+      <View style={styles.containerSubtitle}>
+        <Text style={styles.hours}>Hours</Text>
+        <Text style={styles.minutes}>Minutes</Text>
+        <Text style={styles.secunds}>Seconds</Text>
+      </View>
+
+      <View style={styles.containerButton}>
+        <Pressable style={styles.buttonStart}>
+          <Text style={styles.buttonText}>Start Timer</Text>
+        </Pressable>
+      </View>
+
+      <Text style={styles.subTitle}>
+        Reminders
+      </Text>
+      <ScrollView>
+      <View style={styles.containerReminders}>
+        <View style={styles.containerBell}>
+          <Bell size={22} strokeWidth={2}/>
+        </View>
+        <View style={styles.containerInfReminders}>
+          <Text style={styles.textInfReminders}>Team Meeting</Text>
+          <Text style={styles.textInfRemindersHours}>10:00 AM</Text>
+        </View>
+      </View>
+
+      <View style={styles.containerNavigatorButton}>
+        <Pressable style={styles.navigatorItem}>
+          <House size={23} color="#648875"/>
+          <Text style={styles.navText}>Home</Text>
+        </Pressable>
+
+        <Pressable style={styles.navigatorItem}>
+          <List size={23} color="#648875"/>
+          <Text style={styles.navText}>Tasks</Text>
+        </Pressable>
+
+        <Pressable style={styles.navigatorItem}>
+          <CalendarDays size={23} color="#648875"/>
+          <Text style={styles.navText}>Calendar</Text>
+        </Pressable>
+
+        <Pressable style={styles.navigatorItem}>
+          <UserRound size={23} color="#648875"/>
+          <Text style={styles.navText}>Profile</Text>
+        </Pressable>
+
+
+      </View>
+
+
+      </ScrollView>
+
       <StatusBar style="auto" />
     </View>
   );
@@ -46,7 +135,7 @@ const styles = StyleSheet.create({
   },
   title:{
     fontWeight:'bold',  
-    fontSize:18
+    fontSize:22
     },
   button:{
     position:'absolute',
@@ -57,7 +146,7 @@ const styles = StyleSheet.create({
   },
   imagem: {
   width: 380,
-  height: 200,
+  height: 222,
   resizeMode: 'cover', 
   borderRadius:12
 },
@@ -69,7 +158,139 @@ titleCurrent:{
   fontSize:25,
   fontWeight:'bold',
   marginTop:20
-}
+},
+subTitle:{
+  marginTop:20,
+  fontSize:22,
+  fontWeight:'bold'
+},
+titleTasks:{
+  marginTop:20,
+  fontSize:16,
+  fontWeight:'medium',
+},
+containerTaskCompleted:{
+  flexDirection:'row',
+  alignItems:'center',
+  justifyContent:'space-between'
+},
+progressBar: {
+  marginTop:18,
+  width: '100%',
+  height: 8,
+  backgroundColor: '#DCE8E0',
+  borderRadius: 20,
+  overflow: 'hidden',
+},
+progressFill: {
+  width: '60%',
+  height: '100%',
+  backgroundColor: '#17221E',
+  borderRadius: 20,
+},
+containerWorkTime:{
+  flexDirection:'row',
+  justifyContent:'space-between'
+
+},
+containerTimer:{
+  backgroundColor:'rgba(175, 174, 174, 0.5)',
+  padding:12,
+  borderRadius:8,
+  width:109,
+  height:56,
+  justifyContent:'center',
+  alignItems:'center',
+  marginTop:24
+},
+textContainerTimer:{
+  color:'#121714',
+  fontWeight:'bold',
+  fontSize:20
+},
+containerSubtitle:{
+  flexDirection:'row',
+  alignItems:'center',
+  justifyContent:'space-between',
+},
+hours:{
+  position:'absolute',
+  marginStart:168,
+  fontWeight:'medium',
+  marginTop:16,
+},
+minutes:{
+  marginStart:30,
+  fontWeight:'medium',
+  marginTop:16,
+},
+secunds:{
+  marginEnd:24,
+  marginTop:16
+},
+containerButton:{
+  marginTop:20,
+  backgroundColor:'#38E07A',
+  padding:12,
+  borderRadius:12,
+  width:117,
+  marginStart:128,
+  alignItems:'center'
+},
+buttonText:{
+  fontSize:14,
+  fontWeight:'bold'
+},
+containerBell:{
+  marginTop:18,
+  backgroundColor:'rgba(175, 174, 174, 0.5)',
+  padding:10,
+  width:40,
+  borderRadius:8
+},
+containerReminders:{
+  flexDirection:'row',
+  alignItems:'center', 
+},
+containerInfReminders:{
+  marginTop:14,
+  marginStart:16,
+},
+textInfReminders:{
+  fontSize:16,
+  fontWeight:'medium',
+},
+textInfRemindersHours:{
+  color:'#638773',
+  fontWeight:'regular',
+  fontSize:14
+},
+containerNavigatorButton:{
+  flexDirection:'row',
+  justifyContent:'space-between',
+  alignItems:'center',
+  flex:1,
+  gap:7,
+  marginTop:9
+},
+activeText:{
+  fontSize:12,
+  color:'#648875'
+},
+navigatorItem:{
+  flex:1,
+  alignItems:'center',
+  justifyContent:'center',
+  gap:7
+},
+navText: {
+  fontSize: 12,
+  color: '#648875',
+},
+
+
+
+
 
 
 });
