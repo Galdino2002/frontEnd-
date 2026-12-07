@@ -1,13 +1,18 @@
 
 import { StatusBar } from 'expo-status-bar';
-import { Image, Pressable, StyleSheet, Text, View, ScrollView } from 'react-native';
-import { Settings, Bell, House, List, CalendarDays, UserRound } from 'lucide-react-native';
 
-import { useState } from 'react';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+  ScrollView
+} from 'react-native';
 
-export default function App() {
+import { Settings, Bell } from 'lucide-react-native';
 
-  const [telaAtual, setTelaAtual] = useState('Home');
+export default function Home() {
 
   return (
 
@@ -15,183 +20,106 @@ export default function App() {
 
       <ScrollView showsVerticalScrollIndicator={false}>
 
-        {/* TELA HOME */}
-        {telaAtual === 'Home' && (
-          <View>
+        <View>
 
-            <View style={styles.containerTitle}>
-              <Text style={styles.title}>Productivity Hub</Text>
+          <View style={styles.containerTitle}>
+            <Text style={styles.title}>Productivity Hub</Text>
 
-              <Pressable style={styles.button}>
-                <Settings size={22} color={'#17221E'} />
-              </Pressable>
-            </View>
+            <Pressable style={styles.button}>
+              <Settings size={22} color={'#17221E'} />
+            </Pressable>
+          </View>
 
-            <Text style={styles.titleCurrent}>
-              Currrent Goal
-            </Text>
+          <Text style={styles.titleCurrent}>
+            Current Goal
+          </Text>
 
-            <View style={styles.containerCurrent}>
+          <View style={styles.containerCurrent}>
 
-              <Image
-                source={require('./assets/images.jpg')}
-                style={styles.imagem}
-              />
-
-            </View>
-
-            <Text style={styles.subTitle}>
-              Daily Targets
-            </Text>
-
-            <View style={styles.containerTaskCompleted}>
-
-              <Text style={styles.titleTasks}>Tasks Completed</Text>
-
-              <Text style={styles.titleTasks}>
-                6/10
-              </Text>
-
-            </View>
-
-            <View style={styles.progressBar}>
-
-              <View style={styles.progressFill}>
-              </View>
-
-            </View>
-
-            <Text style={styles.subTitle}>Work Time</Text>
-
-            <View style={styles.containerWorkTime}>
-
-              <View style={styles.containerTimer}>
-                <Text style={styles.textContainerTimer}>02</Text>
-              </View>
-
-              <View style={styles.containerTimer}>
-                <Text style={styles.textContainerTimer}>35</Text>
-              </View>
-
-              <View style={styles.containerTimer}>
-                <Text style={styles.textContainerTimer}>12</Text>
-              </View>
-
-            </View>
-
-            <View style={styles.containerSubtitle}>
-              <Text style={styles.hours}>Hours</Text>
-              <Text style={styles.minutes}>Minutes</Text>
-              <Text style={styles.secunds}>Seconds</Text>
-            </View>
-
-            <View style={styles.containerButton}>
-              <Pressable style={styles.buttonStart}>
-                <Text style={styles.buttonText}>Start Timer</Text>
-              </Pressable>
-            </View>
-
-            <Text style={styles.subTitle}>
-              Reminders
-            </Text>
-
-            <View style={styles.containerReminders}>
-
-              <View style={styles.containerBell}>
-                <Bell size={22} strokeWidth={2} />
-              </View>
-
-              <View style={styles.containerInfReminders}>
-                <Text style={styles.textInfReminders}>Team Meeting</Text>
-                <Text style={styles.textInfRemindersHours}>10:00 AM</Text>
-              </View>
-
-            </View>
+            <Image
+              source={require('../assets/images.jpg')}
+              style={styles.imagem}
+            />
 
           </View>
-        )}
 
-        {/* TELA TASKS */}
-        {telaAtual === 'Tasks' && (
-          <View>
+          <Text style={styles.subTitle}>
+            Daily Targets
+          </Text>
 
-            <Text style={styles.title}>
-              My Tasks
+          <View style={styles.containerTaskCompleted}>
+
+            <Text style={styles.titleTasks}>
+              Tasks Completed
             </Text>
 
-            <Text style={styles.subTitle}>
-              Here you will see your tasks.
+            <Text style={styles.titleTasks}>
+              6/10
             </Text>
 
           </View>
-        )}
-        {
-          telaAtual === 'Calendar' && (
-            <View>
-              <Text>
-                Calendar
+
+          <View style={styles.progressBar}>
+
+            <View style={styles.progressFill} />
+
+          </View>
+
+          <Text style={styles.subTitle}>Work Time</Text>
+
+          <View style={styles.containerWorkTime}>
+
+            <View style={styles.containerTimer}>
+              <Text style={styles.textContainerTimer}>02</Text>
+            </View>
+
+            <View style={styles.containerTimer}>
+              <Text style={styles.textContainerTimer}>35</Text>
+            </View>
+
+            <View style={styles.containerTimer}>
+              <Text style={styles.textContainerTimer}>12</Text>
+            </View>
+
+          </View>
+
+          <View style={styles.containerSubtitle}>
+            <Text style={styles.hours}>Hours</Text>
+            <Text style={styles.minutes}>Minutes</Text>
+            <Text style={styles.secunds}>Seconds</Text>
+          </View>
+
+          <View style={styles.containerButton}>
+            <Pressable style={styles.buttonStart}>
+              <Text style={styles.buttonText}>Start Timer</Text>
+            </Pressable>
+          </View>
+
+          <Text style={styles.subTitle}>
+            Reminders
+          </Text>
+
+          <View style={styles.containerReminders}>
+
+            <View style={styles.containerBell}>
+              <Bell size={22} strokeWidth={2} />
+            </View>
+
+            <View style={styles.containerInfReminders}>
+              <Text style={styles.textInfReminders}>
+                Team Meeting
+              </Text>
+
+              <Text style={styles.textInfRemindersHours}>
+                10:00 AM
               </Text>
             </View>
-          )
-        }
-        {
-          telaAtual === 'Profile' && (
-            <View>
-              <Text>
-                Profile
-              </Text>
-            </View>
-          )
-        }
+
+          </View>
+
+        </View>
 
       </ScrollView>
-
-      {/* BARRA DE NAVEGAÇÃO */}
-
-      <View style={styles.containerNavigatorButton}>
-
-        <Pressable
-          style={styles.navigatorItem}
-          onPress={() => setTelaAtual('Home')}
-        >
-          <House
-            size={23}
-            color={telaAtual === 'Home' ? '#17221E' : '#648875'}
-          />
-
-          <Text style={[styles.navText, telaAtual === 'Home' && styles.activeText]}>
-            Home
-          </Text>
-        </Pressable>
-
-        <Pressable
-          style={styles.navigatorItem}
-          onPress={() => setTelaAtual('Tasks')}
-        >
-          <List
-            size={23}
-            color={telaAtual === 'Tasks' ? '#17221E' : '#648875'}
-          />
-
-          <Text style={[styles.navText,telaAtual === 'Tasks' && styles.activeText]}>Tasks</Text>
-
-        </Pressable>
-
-        <Pressable style={styles.navigatorItem}
-                    onPress={()=> setTelaAtual('Calendar')}>
-          <CalendarDays size={23} 
-                        color ={telaAtual === 'Calendar' ? '#17221E' : '#648875'} />
-          <Text style={[styles.navText,telaAtual === 'Calendar' && styles.activeText]}>Calendar</Text>
-        </Pressable>
-
-        <Pressable style={styles.navigatorItem}
-                    onPress={()=> setTelaAtual('Profile')}>
-          <UserRound size={23} 
-                     color ={telaAtual === 'Profile' ? '#17221E' : '#648875'} />
-          <Text style={[styles.navText,telaAtual === 'Calendar' && styles.activeText]}>Profile</Text>
-        </Pressable>
-
-      </View>
 
       <StatusBar style="auto" />
 
@@ -221,7 +149,7 @@ const styles = StyleSheet.create({
 
   button: {
     position: 'absolute',
-    right: '0',
+    right: 0,
   },
 
   buttonText: {
@@ -363,33 +291,6 @@ const styles = StyleSheet.create({
     color: '#638773',
     fontWeight: 'regular',
     fontSize: 14
-  },
-
-  containerNavigatorButton: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    height: 75,
-    gap: 7,
-    marginTop: 9
-  },
-
-  activeText: {
-    fontSize: 12,
-    color: '#17221E',
-    fontWeight: 'bold'
-  },
-
-  navigatorItem: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 7
-  },
-
-  navText: {
-    fontSize: 12,
-    color: '#648875',
   },
 
 });
