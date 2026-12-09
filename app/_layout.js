@@ -62,6 +62,13 @@ export default function Layout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="task-details"
+        options={{
+          href: null,
+          tabBarStyle: { display: 'none' },
+        }}
+      />
     </Tabs>
   );
 }

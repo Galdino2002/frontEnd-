@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import {
   Image,
-  Pressable,
   StyleSheet,
   Text,
   View,
@@ -11,42 +9,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Settings, Bell } from 'lucide-react-native';
 
-function formatTime(totalSeconds) {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  return [
-    String(hours).padStart(2, '0'),
-    String(minutes).padStart(2, '0'),
-    String(seconds).padStart(2, '0'),
-  ];
-}
-
 export default function Home() {
-  const [secondsWorked, setSecondsWorked] = useState(0);
-  const [timerRunning, setTimerRunning] = useState(false);
-
-  useEffect(() => {
-    if (!timerRunning) return;
-
-    const interval = setInterval(() => {
-      setSecondsWorked((current) => current + 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [timerRunning]);
-
-  const [hours, minutes, seconds] = formatTime(secondsWorked);
-
-  function handleTimerPress() {
-    setTimerRunning((current) => !current);
-  }
-
-  function resetTimer() {
-    setTimerRunning(false);
-    setSecondsWorked(0);
-  }
+  const hours = '02';
+  const minutes = '35';
+  const seconds = '12';
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
@@ -57,14 +23,9 @@ export default function Home() {
         >
           <View style={styles.containerTitle}>
             <Text style={styles.title}>Productivity Hub</Text>
-            <Pressable
-              style={styles.settingsButton}
-              accessibilityRole="button"
-              accessibilityLabel="Configurações"
-              onPress={() => {}}
-            >
+            <View style={styles.settingsButton}>
               <Settings size={22} color="#17221E" />
-            </Pressable>
+            </View>
           </View>
 
           <Text style={styles.titleCurrent}>Current Goal</Text>
@@ -104,23 +65,9 @@ export default function Home() {
           </View>
 
           <View style={styles.timerActions}>
-            <Pressable
-              style={styles.buttonStart}
-              onPress={handleTimerPress}
-              accessibilityRole="button"
-            >
-              <Text style={styles.buttonText}>
-                {timerRunning ? 'Pause Timer' : 'Start Timer'}
-              </Text>
-            </Pressable>
-
-            <Pressable
-              style={styles.buttonReset}
-              onPress={resetTimer}
-              accessibilityRole="button"
-            >
-              <Text style={styles.resetText}>Reset</Text>
-            </Pressable>
+            <View style={styles.buttonStart}>
+              <Text style={styles.buttonText}>Focus session</Text>
+            </View>
           </View>
 
           <Text style={styles.subTitle}>Reminders</Text>
@@ -263,17 +210,6 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#17221E',
-  },
-  buttonReset: {
-    paddingVertical: 12,
-    paddingHorizontal: 18,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: '#DCE8E0',
-  },
-  resetText: {
-    fontSize: 16,
     color: '#17221E',
   },
   containerBell: {
